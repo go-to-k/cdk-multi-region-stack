@@ -1,5 +1,5 @@
 import { awscdk } from 'projen';
-import { PullRequestLintTrigger } from 'projen/lib/github';
+import { GithubCredentials, PullRequestLintTrigger } from 'projen/lib/github';
 import { NodePackageManager, TrailingComma } from 'projen/lib/javascript';
 const project = new awscdk.AwsCdkConstructLibrary({
   author: 'go-to-k',
@@ -7,6 +7,7 @@ const project = new awscdk.AwsCdkConstructLibrary({
   // 2.254.0: `@aws-cdk/core:defaultCrossStackReferences` (strong/weak/both) introduced
   cdkVersion: '2.254.0',
   defaultReleaseBranch: 'main',
+  projenCredentials: GithubCredentials.fromApp(),
   // ts-node cannot run the TS 7 (native) compiler, so pin the 5.x toolchain
   jsiiVersion: '~5.9.0',
   typescriptVersion: '~5.9.0',
