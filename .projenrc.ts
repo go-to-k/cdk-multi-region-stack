@@ -64,6 +64,8 @@ const project = new awscdk.AwsCdkConstructLibrary({
   packageManager: NodePackageManager.PNPM,
   workflowNodeVersion: '24',
   npmTrustedPublishing: true,
+  releaseEnvironment: 'npm-publish',
+  jsiiReleaseVersion: '0.3.16',
 });
 project.setScript('integ', 'integ-runner --language typescript');
 project.setScript('integ:update', 'integ-runner --language typescript --update-on-failed');
