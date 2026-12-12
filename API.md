@@ -4,6 +4,8 @@
 
 ### MultiRegionStack <a name="MultiRegionStack" id="cdk-multi-region-stack.MultiRegionStack"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable
+
 A Stack that can place some of its resources in other regions.
 
 Calling `regionScope(region)` returns a scope that belongs to a "twin"
